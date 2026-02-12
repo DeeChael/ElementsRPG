@@ -31,9 +31,10 @@ public class Elements {
                                 entityTypes.getOrThrow(EntityTypeTags.ZOMBIES),
                                 GIAttributes.PYRO_DAMAGE_BONUS,
                                 GIAttributes.PYRO_RESISTANCE,
+                                false,
+                                0.0f,
                                 true,
-                                0.8f,
-                                true
+                                Element.NO_DECAY_RATE
                         )
                 )
         );

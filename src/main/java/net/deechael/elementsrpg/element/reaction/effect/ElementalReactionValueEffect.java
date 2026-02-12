@@ -15,7 +15,7 @@ public interface ElementalReactionValueEffect {
     Codec<ElementalReactionValueEffect> CODEC = ElementsRPGBuiltInRegistries.ELEMENTAL_REACTION_VALUE_EFFECT_TYPE.byNameCodec()
             .dispatch(ElementalReactionValueEffect::codec, Function.identity());
 
-    float process(int gauge, RandomSource random, float value);
+    double process(double gauge, RandomSource random, double value);
 
     MapCodec<? extends ElementalReactionValueEffect> codec();
 
@@ -26,7 +26,7 @@ public interface ElementalReactionValueEffect {
                         .apply(instance, AddValue::new)
         );
 
-        public float process(int gauge, RandomSource random, float value) {
+        public double process(double gauge, RandomSource random, double value) {
             return value + this.value.calculate(gauge);
         }
 
@@ -43,7 +43,7 @@ public interface ElementalReactionValueEffect {
         );
 
         @Override
-        public float process(int gauge, RandomSource random, float value) {
+        public double process(double gauge, RandomSource random, double value) {
             return value * this.factor.calculate(gauge);
         }
 
@@ -64,7 +64,7 @@ public interface ElementalReactionValueEffect {
         );
 
         @Override
-        public float process(int gauge, RandomSource random, float value) {
+        public double process(double gauge, RandomSource random, double value) {
             for (ElementalReactionValueEffect effect : this.effects) {
                 value = effect.process(gauge, random, value);
             }
@@ -85,8 +85,8 @@ public interface ElementalReactionValueEffect {
         );
 
         @Override
-        public float process(int gauge, RandomSource random, float value) {
-            float f = this.chance.calculate(gauge);
+        public double process(double gauge, RandomSource random, double value) {
+            double f = this.chance.calculate(gauge);
             int i = 0;
 
             for (int j = 0; (float)j < value; j++) {
@@ -113,7 +113,7 @@ public interface ElementalReactionValueEffect {
         );
 
         @Override
-        public float process(int gauge, RandomSource random, float value) {
+        public double process(double gauge, RandomSource random, double value) {
             return this.value.calculate(gauge);
         }
 

@@ -27,7 +27,7 @@ public class GenshinElements {
         GIAttributes.register(bus);
     }
 
-    private static void onGatherData(GatherDataEvent event) {
+    public static void onGatherData(GatherDataEvent event) {
         DataGenerator generator = event.getGenerator();
         PackOutput output = generator.getPackOutput();
         CompletableFuture<HolderLookup.Provider> registries = event.getLookupProvider();

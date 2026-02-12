@@ -43,7 +43,8 @@ public class GIElements {
                                 GIAttributes.PYRO_RESISTANCE,
                                 true,
                                 0.8f,
-                                true
+                                true,
+                                Element.DEFAULT_DECAY_RATE
                         )
                 )
         );
@@ -59,7 +60,8 @@ public class GIElements {
                                 GIAttributes.HYDRO_RESISTANCE,
                                 true,
                                 0.8f,
-                                false
+                                false,
+                                Element.DEFAULT_DECAY_RATE
                         )
                 )
         );
@@ -75,7 +77,8 @@ public class GIElements {
                                 GIAttributes.HYDRO_RESISTANCE,
                                 true,
                                 0.8f,
-                                true
+                                true,
+                                Element.DEFAULT_DECAY_RATE
                         )
                 )
         );

@@ -32,20 +32,20 @@ public interface GaugeBasedValue {
                         return either;
                     });
 
-    float calculate(int gauge);
+    double calculate(double gauge);
 
     MapCodec<? extends GaugeBasedValue> codec();
 
-    record Constant(float value) implements GaugeBasedValue {
+    record Constant(double value) implements GaugeBasedValue {
 
-        public static final Codec<GaugeBasedValue.Constant> CODEC = Codec.FLOAT.xmap(GaugeBasedValue.Constant::new, GaugeBasedValue.Constant::value);
+        public static final Codec<GaugeBasedValue.Constant> CODEC = Codec.DOUBLE.xmap(GaugeBasedValue.Constant::new, GaugeBasedValue.Constant::value);
         public static final MapCodec<GaugeBasedValue.Constant> TYPED_CODEC = RecordCodecBuilder.mapCodec(
-                instance -> instance.group(Codec.FLOAT.fieldOf("value").forGetter(GaugeBasedValue.Constant::value))
+                instance -> instance.group(Codec.DOUBLE.fieldOf("value").forGetter(GaugeBasedValue.Constant::value))
                         .apply(instance, GaugeBasedValue.Constant::new)
         );
 
         @Override
-        public float calculate(int gauge) {
+        public double calculate(double gauge) {
             return this.value;
         }
 
@@ -56,13 +56,13 @@ public interface GaugeBasedValue {
 
     }
 
-    record Clamped(GaugeBasedValue value, float min, float max) implements GaugeBasedValue {
+    record Clamped(GaugeBasedValue value, double min, double max) implements GaugeBasedValue {
 
         public static final MapCodec<GaugeBasedValue.Clamped> CODEC = RecordCodecBuilder.<GaugeBasedValue.Clamped>mapCodec(
                         instance -> instance.group(
                                         GaugeBasedValue.CODEC.fieldOf("value").forGetter(GaugeBasedValue.Clamped::value),
-                                        Codec.FLOAT.fieldOf("min").forGetter(GaugeBasedValue.Clamped::min),
-                                        Codec.FLOAT.fieldOf("max").forGetter(GaugeBasedValue.Clamped::max)
+                                        Codec.DOUBLE.fieldOf("min").forGetter(GaugeBasedValue.Clamped::min),
+                                        Codec.DOUBLE.fieldOf("max").forGetter(GaugeBasedValue.Clamped::max)
                                 )
                                 .apply(instance, GaugeBasedValue.Clamped::new)
                 )
@@ -73,7 +73,7 @@ public interface GaugeBasedValue {
                 );
 
         @Override
-        public float calculate(int gauge) {
+        public double calculate(double gauge) {
             return Mth.clamp(this.value.calculate(gauge), this.min, this.max);
         }
 
@@ -94,8 +94,8 @@ public interface GaugeBasedValue {
         );
 
         @Override
-        public float calculate(int gauge) {
-            float f = this.denominator.calculate(gauge);
+        public double calculate(double gauge) {
+            double f = this.denominator.calculate(gauge);
             return f == 0.0F ? 0.0F : this.numerator.calculate(gauge) / f;
         }
 
@@ -105,16 +105,16 @@ public interface GaugeBasedValue {
         }
     }
 
-    record GaugesSquared(float added) implements GaugeBasedValue {
+    record GaugesSquared(double added) implements GaugeBasedValue {
         
         public static final MapCodec<GaugesSquared> CODEC = RecordCodecBuilder.mapCodec(
-                instance -> instance.group(Codec.FLOAT.fieldOf("added").forGetter(GaugesSquared::added))
+                instance -> instance.group(Codec.DOUBLE.fieldOf("added").forGetter(GaugesSquared::added))
                         .apply(instance, GaugesSquared::new)
         );
 
         @Override
-        public float calculate(int gauge) {
-            return (float) Mth.square(gauge) + this.added;
+        public double calculate(double gauge) {
+            return Mth.square(gauge) + this.added;
         }
 
         @Override
@@ -123,19 +123,19 @@ public interface GaugeBasedValue {
         }
     }
     
-    record Linear(float base, float perGaugeAboveFirst) implements GaugeBasedValue {
+    record Linear(double base, double perGaugeAboveFirst) implements GaugeBasedValue {
 
         public static final MapCodec<Linear> CODEC = RecordCodecBuilder.mapCodec(
                 instance -> instance.group(
-                                Codec.FLOAT.fieldOf("base").forGetter(Linear::base),
-                                Codec.FLOAT.fieldOf("per_gauge_above_first").forGetter(Linear::perGaugeAboveFirst)
+                                Codec.DOUBLE.fieldOf("base").forGetter(Linear::base),
+                                Codec.DOUBLE.fieldOf("per_gauge_above_first").forGetter(Linear::perGaugeAboveFirst)
                         )
                         .apply(instance, Linear::new)
         );
 
         @Override
-        public float calculate(int gauge) {
-            return this.base + this.perGaugeAboveFirst * (float) (gauge - 1);
+        public double calculate(double gauge) {
+            return this.base + this.perGaugeAboveFirst * (gauge - 1);
         }
 
         @Override
@@ -144,50 +144,23 @@ public interface GaugeBasedValue {
         }
     }
 
-     record Lookup(List<Float> values, GaugeBasedValue fallback) implements GaugeBasedValue {
-
-        public static final MapCodec<Lookup> CODEC = RecordCodecBuilder.mapCodec(
-                instance -> instance.group(
-                                Codec.FLOAT.listOf().fieldOf("values").forGetter(Lookup::values),
-                                GaugeBasedValue.CODEC.fieldOf("fallback").forGetter(Lookup::fallback)
-                        )
-                        .apply(instance, Lookup::new)
-        );
-
-        @Override
-        public float calculate(int gauge) {
-            return gauge <= this.values.size() ? this.values.get(gauge - 1) : this.fallback.calculate(gauge);
-        }
-
-        @Override
-        public MapCodec<Lookup> codec() {
-            return CODEC;
-        }
-
-    }
-
     static void register(DeferredRegister<MapCodec<? extends GaugeBasedValue>> registry) {
         registry.register("clamped", () -> Clamped.CODEC);
         registry.register("fraction", () -> Fraction.CODEC);
         registry.register("gauge_squared", () -> GaugesSquared.CODEC);
         registry.register("linear", () -> Linear.CODEC);
-        registry.register("lookup", () -> Lookup.CODEC);
     }
 
-    static Constant constant(float value) {
+    static Constant constant(double value) {
         return new Constant(value);
     }
 
-    static Linear perGauge(float base, float perGaugeAfterFirst) {
+    static Linear perGauge(double base, double perGaugeAfterFirst) {
         return new Linear(base, perGaugeAfterFirst);
     }
 
-    static Linear perGauge(float value) {
+    static Linear perGauge(double value) {
         return perGauge(value, value);
-    }
-
-    static Lookup lookup(List<Float> values, GaugeBasedValue fallback) {
-        return new Lookup(values, fallback);
     }
 
 }

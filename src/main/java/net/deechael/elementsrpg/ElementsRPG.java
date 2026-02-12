@@ -5,6 +5,8 @@ import net.deechael.elementsrpg.element.Elements;
 import net.deechael.elementsrpg.element.reaction.ElementalReaction;
 import net.deechael.elementsrpg.registry.ElementsRPGBuiltInRegistries;
 import net.deechael.elementsrpg.registry.ElementsRPGRegistries;
+import net.deechael.genshinelements.GenshinElements;
+import net.deechael.genshinelements.entity.GIAttributes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.data.DataGenerator;
@@ -30,9 +32,12 @@ public class ElementsRPG {
         bus.addListener(ElementsRPG::onDataPackRegistryNewRegistry);
 
         ElementsRPGRegistries.register(bus);
+        // GIAttributes.register(bus); // for debug
     }
 
     private static void onGatherData(GatherDataEvent event) {
+        // GenshinElements.onGatherData(event); // for debug
+
         DataGenerator generator = event.getGenerator();
         PackOutput output = generator.getPackOutput();
         CompletableFuture<HolderLookup.Provider> registries = event.getLookupProvider();
