@@ -15,6 +15,13 @@ public class ElementsRPGAttachmentTypes {
                     .build()
     );
 
+    public static final Supplier<AttachmentType<AppliedElements>> APPLIED_ELEMENTS = register(
+            "applied_elements",
+            AttachmentType.builder(AppliedElements::new)
+                    .serialize(AppliedElements.CODEC)
+                    .build()
+    );
+
     public static void register() {
         // Just to initialize fields
     }
