@@ -68,7 +68,7 @@ public record Element(
                         Attribute.CODEC.fieldOf("bonus_attribute").forGetter(ElementDefinition::bonusAttribute),
                         Attribute.CODEC.fieldOf("resistance_attribute").forGetter(ElementDefinition::resistanceAttribute),
                         Codec.BOOL.fieldOf("is_aura").forGetter(ElementDefinition::isAura),
-                        Codec.FLOAT.fieldOf("aura_tax_rate").forGetter(ElementDefinition::auraTaxRate),
+                        Codec.floatRange(0.0f, 1.0f).fieldOf("aura_tax_rate").forGetter(ElementDefinition::auraTaxRate),
                         Codec.BOOL.fieldOf("has_internal_cooldown").forGetter(ElementDefinition::hasCooldown),
                         CompiledFormula.codec("taxed", "initial").fieldOf("decay_rate_expression").forGetter(ElementDefinition::decayRateExpression)
                 ).apply(instance, ElementDefinition::new)
