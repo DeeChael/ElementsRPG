@@ -7,10 +7,10 @@ import java.util.function.Supplier;
 
 public class ElementsRPGAttachmentTypes {
 
-    public static final Supplier<AttachmentType<CritAttachment>> CRIT_ATTACHMENT = register(
+    public static final Supplier<AttachmentType<Crit>> CRIT = register(
             "crit",
-            AttachmentType.builder(() -> new CritAttachment())
-                    .serialize(CritAttachment.CODEC)
+            AttachmentType.builder(() -> new Crit())
+                    .serialize(Crit.CODEC)
                     .copyOnDeath()
                     .build()
     );

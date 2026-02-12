@@ -2,16 +2,16 @@ package net.deechael.elementsrpg.attachment;
 
 import com.mojang.serialization.Codec;
 
-public class CritAttachment {
+public class Crit {
 
-    public static final Codec<CritAttachment> CODEC = Codec.INT.xmap(CritAttachment::new, CritAttachment::getCounter);
+    public static final Codec<Crit> CODEC = Codec.INT.xmap(Crit::new, Crit::getCounter);
 
     private int nonCritCounter = 0;
 
-    public CritAttachment() {
+    public Crit() {
     }
 
-    public CritAttachment(int counter) {
+    public Crit(int counter) {
         this.nonCritCounter = counter;
     }
 

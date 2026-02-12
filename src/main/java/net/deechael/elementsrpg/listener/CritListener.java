@@ -1,7 +1,7 @@
 package net.deechael.elementsrpg.listener;
 
 import net.deechael.elementsrpg.Constants;
-import net.deechael.elementsrpg.attachment.CritAttachment;
+import net.deechael.elementsrpg.attachment.Crit;
 import net.deechael.elementsrpg.attachment.ElementsRPGAttachmentTypes;
 import net.deechael.elementsrpg.attribute.ElementsRPGAttributes;
 import net.minecraft.world.entity.player.Player;
@@ -16,7 +16,7 @@ public class CritListener {
     public static void onCriticalHit(CriticalHitEvent event) {
         Player player = event.getEntity();
 
-        CritAttachment data = player.getData(ElementsRPGAttachmentTypes.CRIT_ATTACHMENT);
+        Crit data = player.getData(ElementsRPGAttachmentTypes.CRIT);
 
         double chance = player.getAttributeValue(ElementsRPGAttributes.CRIT_CHANCE);
         double damageModifier = player.getAttributeValue(ElementsRPGAttributes.CRIT_DAMAGE) / 100.0d;
@@ -32,13 +32,13 @@ public class CritListener {
         player.getAttributeValue(ElementsRPGAttributes.CRIT_CHANCE);
     }
 
-    private static boolean crit(Player player, CritAttachment crit, double chance) {
+    private static boolean crit(Player player, Crit crit, double chance) {
         if (chance <= 0)
             return false;
         if (chance >= 100)
             return true;
 
-        double hiddenBonus = crit.getCounter() * (chance * 0.15f);
+        double hiddenBonus = crit.getCounter() * (chance * 0.15d);
         double finalChance = chance + hiddenBonus;
 
         return player.getRandom().nextDouble() < (finalChance / 100.0d);
