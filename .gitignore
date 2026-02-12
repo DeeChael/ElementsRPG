@@ -24,3 +24,4 @@ runs/
 run-data/
 
 temp/
+/src/generated/resources/.cache/
