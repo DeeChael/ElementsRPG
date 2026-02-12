@@ -3,6 +3,7 @@ package net.deechael.elementsrpg.registry;
 import com.mojang.serialization.MapCodec;
 import net.deechael.elementsrpg.Constants;
 import net.deechael.elementsrpg.ElementsRPG;
+import net.deechael.elementsrpg.attachment.ElementsRPGAttachmentTypes;
 import net.deechael.elementsrpg.attribute.ElementsRPGAttributes;
 import net.deechael.elementsrpg.element.Element;
 import net.deechael.elementsrpg.element.reaction.ElementalReaction;
@@ -15,7 +16,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public class ElementsRPGRegistries {
 
@@ -32,10 +35,12 @@ public class ElementsRPGRegistries {
 
         // Initialize fields only
         ElementsRPGAttributes.register();
+        ElementsRPGAttachmentTypes.register();
         ElementalReactionComponentEffects.register();
 
         // Register into core
         REGISTER_ATTRIBUTE.register(bus);
+        REGISTER_ATTACHMENT_TYPE.register(bus);
         REGISTER_ELEMENTAL_REACTION_COMPONENT_TYPE.register(bus);
         REGISTER_ELEMENTAL_REACTION_VALUE_EFFECT_TYPE.register(bus);
         REGISTER_ELEMENTAL_REACTION_GAUGE_BASED_VALUE_TYPE.register(bus);
@@ -44,6 +49,10 @@ public class ElementsRPGRegistries {
     // Vanilla registries
     public final static DeferredRegister<Attribute> REGISTER_ATTRIBUTE = DeferredRegister.create(
             Registries.ATTRIBUTE,
+            Constants.MOD_ID
+    );
+    public final static DeferredRegister<AttachmentType<?>> REGISTER_ATTACHMENT_TYPE = DeferredRegister.create(
+            NeoForgeRegistries.Keys.ATTACHMENT_TYPES,
             Constants.MOD_ID
     );
 
