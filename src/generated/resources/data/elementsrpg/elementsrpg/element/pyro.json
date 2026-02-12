@@ -1,9 +1,0 @@
-{
-  "aura_tax_rate": 0.8,
-  "color": "#FDA96F",
-  "description": {
-    "translate": "element.elementsrpg.pyro"
-  },
-  "has_internal_cooldown": true,
-  "is_aura": true
-}

@@ -3,9 +3,15 @@ package net.deechael.elementsrpg.element;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.deechael.elementsrpg.chat.Color;
+import net.deechael.elementsrpg.element.reaction.ElementalReaction;
 import net.deechael.elementsrpg.registry.ElementsRPGRegistries;
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.RegistryCodecs;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -14,6 +20,11 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.Enchantment;
 
 /**
  * This should be registered with datapack, instead of source code.
@@ -34,14 +45,21 @@ public record Element(
     public final static StreamCodec<RegistryFriendlyByteBuf, Holder<Element>> STREAM_CODEC = ByteBufCodecs.holderRegistry(ElementsRPGRegistries.ELEMENT);
 
     public record ElementDefinition(
-            TextColor color,
+            Color color,
+            HolderSet<EntityType<?>> immuneEntities,
+            Holder<Attribute> bonusAttribute,
+            Holder<Attribute> resistanceAttribute,
             boolean isAura,
             float auraTaxRate,
             boolean hasCooldown
     ) {
+
         public final static MapCodec<ElementDefinition> CODEC = RecordCodecBuilder.mapCodec(instance ->
                 instance.group(
-                        TextColor.CODEC.fieldOf("color").forGetter(ElementDefinition::color),
+                        Color.CODEC.fieldOf("color").forGetter(ElementDefinition::color),
+                        RegistryCodecs.homogeneousList(Registries.ENTITY_TYPE).fieldOf("immune_entities").forGetter(ElementDefinition::immuneEntities),
+                        Attribute.CODEC.fieldOf("bonus_attribute").forGetter(ElementDefinition::bonusAttribute),
+                        Attribute.CODEC.fieldOf("resistance_attribute").forGetter(ElementDefinition::resistanceAttribute),
                         Codec.BOOL.fieldOf("is_aura").forGetter(ElementDefinition::isAura),
                         Codec.FLOAT.fieldOf("aura_tax_rate").forGetter(ElementDefinition::auraTaxRate),
                         Codec.BOOL.fieldOf("has_internal_cooldown").forGetter(ElementDefinition::hasCooldown)
@@ -52,25 +70,34 @@ public record Element(
 
     public static class Builder {
 
+        private Component description = null;
         private final ElementDefinition definition;
 
         public Builder(ElementDefinition definition) {
             this.definition = definition;
         }
 
+        public Builder description(Component description) {
+            this.description = description;
+            return this;
+        }
+
         public Element build(ResourceLocation location) {
-            return new Element(Component.translatable(Util.makeDescriptionId("element", location)), this.definition);
+            return new Element(this.description != null ? this.description : Component.translatable(Util.makeDescriptionId("element", location)), this.definition);
         }
 
     }
 
     public static ElementDefinition definition(
-            TextColor color,
+            Color color,
+            HolderSet<EntityType<?>> immuneEntities,
+            Holder<Attribute> bonusAttribute,
+            Holder<Attribute> resistanceAttribute,
             boolean isAura,
             float auraTaxRate,
             boolean hasCooldown
     ) {
-        return new ElementDefinition(color, isAura, auraTaxRate, hasCooldown);
+        return new ElementDefinition(color, immuneEntities, bonusAttribute, resistanceAttribute, isAura, auraTaxRate, hasCooldown);
     }
 
     public static Builder element(ElementDefinition definition) {

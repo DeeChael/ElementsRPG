@@ -1,17 +1,55 @@
 package net.deechael.elementsrpg.registry;
 
+import com.mojang.serialization.MapCodec;
 import net.deechael.elementsrpg.Constants;
 import net.deechael.elementsrpg.ElementsRPG;
 import net.deechael.elementsrpg.element.Element;
+import net.deechael.elementsrpg.element.reaction.ElementalReaction;
+import net.deechael.elementsrpg.element.reaction.effect.ElementalReactionComponentEffects;
+import net.deechael.elementsrpg.element.reaction.effect.ElementalReactionValueEffect;
+import net.deechael.elementsrpg.element.reaction.effect.GaugeBasedValue;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ElementsRPGRegistries {
 
-    public final static ResourceKey<Registry<Element>> ELEMENT = ResourceKey.createRegistryKey(ElementsRPG.id("element"));
-    public static final ResourceKey<Registry<DataComponentType<?>>> ELEMENTAL_REACTION_COMPONENT_TYPE = ResourceKey.createRegistryKey(ElementsRPG.id("elemental_reaction_effect_component_type"));
+    public final static ResourceKey<Registry<Element>> ELEMENT = createRegistryKey("element");
+    public final static ResourceKey<Registry<ElementalReaction>> ELEMENTAL_REACTION = createRegistryKey("elemental_reaction");
+    public final static ResourceKey<Registry<DataComponentType<?>>> ELEMENTAL_REACTION_COMPONENT_TYPE = createRegistryKey("elemental_reaction_effect_component_type");
+    public final static ResourceKey<Registry<MapCodec<? extends ElementalReactionValueEffect>>> ELEMENTAL_REACTION_VALUE_EFFECT_TYPE = createRegistryKey("elemental_reaction_value_effect_type");
+    public final static ResourceKey<Registry<MapCodec<? extends GaugeBasedValue>>> ELEMENTAL_REACTION_GAUGE_BASED_VALUE_TYPE = createRegistryKey("elemental_reaction_gauge_based_value_type");
+
+    public static void register(IEventBus bus) {
+        ElementalReactionComponentEffects.register(REGISTER_ELEMENTAL_REACTION_COMPONENT_TYPE);
+        ElementalReactionValueEffect.register(REGISTER_ELEMENTAL_REACTION_VALUE_EFFECT_TYPE);
+        GaugeBasedValue.register(REGISTER_ELEMENTAL_REACTION_GAUGE_BASED_VALUE_TYPE);
+
+        REGISTER_ELEMENTAL_REACTION_COMPONENT_TYPE.register(bus);
+        REGISTER_ELEMENTAL_REACTION_VALUE_EFFECT_TYPE.register(bus);
+        REGISTER_ELEMENTAL_REACTION_GAUGE_BASED_VALUE_TYPE.register(bus);
+    }
+
+    // Vanilla registries
+
+    // Mod registries
+    private final static DeferredRegister<DataComponentType<?>> REGISTER_ELEMENTAL_REACTION_COMPONENT_TYPE = DeferredRegister.create(
+            ELEMENTAL_REACTION_COMPONENT_TYPE,
+            Constants.MOD_ID
+    );
+    private final static DeferredRegister<MapCodec<? extends ElementalReactionValueEffect>> REGISTER_ELEMENTAL_REACTION_VALUE_EFFECT_TYPE = DeferredRegister.create(
+            ELEMENTAL_REACTION_VALUE_EFFECT_TYPE,
+            Constants.MOD_ID
+    );
+    private final static DeferredRegister<MapCodec<? extends GaugeBasedValue>> REGISTER_ELEMENTAL_REACTION_GAUGE_BASED_VALUE_TYPE = DeferredRegister.create(
+            ELEMENTAL_REACTION_GAUGE_BASED_VALUE_TYPE,
+            Constants.MOD_ID
+    );
+
+    private static <T> ResourceKey<Registry<T>> createRegistryKey(String name) {
+        return ResourceKey.createRegistryKey(ElementsRPG.id(name));
+    }
 
 }
