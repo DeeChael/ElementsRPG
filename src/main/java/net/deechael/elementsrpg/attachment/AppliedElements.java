@@ -29,6 +29,11 @@ public class AppliedElements {
         this.appliedElements.putAll(appliedElements);
     }
 
+    public void tick(long nowTick) {
+        this.appliedElements.forEach((element, application) -> application.tick(nowTick));
+        appliedElements.entrySet().removeIf(entry -> entry.getValue().isEmpty());
+    }
+
     private Map<Holder<Element>, ElementalApplication> getAppliedElements() {
         return appliedElements;
     }
