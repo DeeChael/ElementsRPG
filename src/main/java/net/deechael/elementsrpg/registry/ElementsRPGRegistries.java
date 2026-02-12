@@ -3,6 +3,7 @@ package net.deechael.elementsrpg.registry;
 import com.mojang.serialization.MapCodec;
 import net.deechael.elementsrpg.Constants;
 import net.deechael.elementsrpg.ElementsRPG;
+import net.deechael.elementsrpg.attribute.ElementsRPGAttributes;
 import net.deechael.elementsrpg.element.Element;
 import net.deechael.elementsrpg.element.reaction.ElementalReaction;
 import net.deechael.elementsrpg.element.reaction.effect.ElementalReactionComponentEffects;
@@ -10,7 +11,9 @@ import net.deechael.elementsrpg.element.reaction.effect.ElementalReactionValueEf
 import net.deechael.elementsrpg.element.reaction.effect.GaugeBasedValue;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -23,19 +26,29 @@ public class ElementsRPGRegistries {
     public final static ResourceKey<Registry<MapCodec<? extends GaugeBasedValue>>> ELEMENTAL_REACTION_GAUGE_BASED_VALUE_TYPE = createRegistryKey("elemental_reaction_gauge_based_value_type");
 
     public static void register(IEventBus bus) {
-        ElementalReactionComponentEffects.register(REGISTER_ELEMENTAL_REACTION_COMPONENT_TYPE);
+        // Register mod registry entries
         ElementalReactionValueEffect.register(REGISTER_ELEMENTAL_REACTION_VALUE_EFFECT_TYPE);
         GaugeBasedValue.register(REGISTER_ELEMENTAL_REACTION_GAUGE_BASED_VALUE_TYPE);
 
+        // Initialize fields only
+        ElementsRPGAttributes.register();
+        ElementalReactionComponentEffects.register();
+
+        // Register into core
+        REGISTER_ATTRIBUTE.register(bus);
         REGISTER_ELEMENTAL_REACTION_COMPONENT_TYPE.register(bus);
         REGISTER_ELEMENTAL_REACTION_VALUE_EFFECT_TYPE.register(bus);
         REGISTER_ELEMENTAL_REACTION_GAUGE_BASED_VALUE_TYPE.register(bus);
     }
 
     // Vanilla registries
+    public final static DeferredRegister<Attribute> REGISTER_ATTRIBUTE = DeferredRegister.create(
+            Registries.ATTRIBUTE,
+            Constants.MOD_ID
+    );
 
     // Mod registries
-    private final static DeferredRegister<DataComponentType<?>> REGISTER_ELEMENTAL_REACTION_COMPONENT_TYPE = DeferredRegister.create(
+    public final static DeferredRegister<DataComponentType<?>> REGISTER_ELEMENTAL_REACTION_COMPONENT_TYPE = DeferredRegister.create(
             ELEMENTAL_REACTION_COMPONENT_TYPE,
             Constants.MOD_ID
     );

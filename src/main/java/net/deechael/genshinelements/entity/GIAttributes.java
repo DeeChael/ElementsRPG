@@ -26,6 +26,6 @@ public class GIAttributes {
 
     private static Holder<Attribute> register(String name, Attribute attribute) {
         return REGISTRY.register(name, () -> attribute);
-    };
+    }
 
 }
