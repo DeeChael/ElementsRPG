@@ -31,6 +31,8 @@ public class GIElementalReactions {
                                 ),
                                 elements.getOrThrow(GIElements.HYDRO),
                                 elements.getOrThrow(GIElements.ELECTRO),
+                                0,
+                                true,
                                 null,
                                 null // TODO: replace with electro_charged
                         )

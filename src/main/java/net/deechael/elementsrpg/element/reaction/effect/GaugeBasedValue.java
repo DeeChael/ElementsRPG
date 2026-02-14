@@ -9,14 +9,13 @@ import net.deechael.elementsrpg.registry.ElementsRPGBuiltInRegistries;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.List;
 import java.util.function.Function;
 
 /**
  * Gauge based value uses the gauge triggered reaction, not all gauge
  */
 public interface GaugeBasedValue {
-    
+
     Codec<GaugeBasedValue> DISPATCH_CODEC = ElementsRPGBuiltInRegistries.ELEMENTAL_REACTION_GAUGE_BASED_VALUE_TYPE.byNameCodec()
             .dispatch(GaugeBasedValue::codec, Function.identity());
 
@@ -106,7 +105,7 @@ public interface GaugeBasedValue {
     }
 
     record GaugesSquared(double added) implements GaugeBasedValue {
-        
+
         public static final MapCodec<GaugesSquared> CODEC = RecordCodecBuilder.mapCodec(
                 instance -> instance.group(Codec.DOUBLE.fieldOf("added").forGetter(GaugesSquared::added))
                         .apply(instance, GaugesSquared::new)
@@ -122,7 +121,7 @@ public interface GaugeBasedValue {
             return CODEC;
         }
     }
-    
+
     record Linear(double base, double perGaugeAboveFirst) implements GaugeBasedValue {
 
         public static final MapCodec<Linear> CODEC = RecordCodecBuilder.mapCodec(

@@ -8,14 +8,14 @@ import net.minecraft.core.Holder;
 public class ElementalApplication {
 
     public static final Codec<ElementalApplication> CODEC = RecordCodecBuilder.create(instance ->
-        instance.group(
-                Element.CODEC.fieldOf("element").forGetter(ElementalApplication::getElement),
-                Codec.DOUBLE.fieldOf("initial_gauge").forGetter(ElementalApplication::getInitialGauge),
-                Codec.LONG.fieldOf("initial_tick").forGetter(ElementalApplication::getInitialTick),
-                Codec.DOUBLE.fieldOf("max_gauge").forGetter(ElementalApplication::getMaxGauge),
-                Codec.DOUBLE.fieldOf("current_gauge").forGetter(ElementalApplication::getCurrentGauge),
-                Codec.LONG.fieldOf("last_tick").forGetter(ElementalApplication::getLastTick)
-        ).apply(instance, ElementalApplication::new)
+            instance.group(
+                    Element.CODEC.fieldOf("element").forGetter(ElementalApplication::getElement),
+                    Codec.DOUBLE.fieldOf("initial_gauge").forGetter(ElementalApplication::getInitialGauge),
+                    Codec.LONG.fieldOf("initial_tick").forGetter(ElementalApplication::getInitialTick),
+                    Codec.DOUBLE.fieldOf("max_gauge").forGetter(ElementalApplication::getMaxGauge),
+                    Codec.DOUBLE.fieldOf("current_gauge").forGetter(ElementalApplication::getCurrentGauge),
+                    Codec.LONG.fieldOf("last_tick").forGetter(ElementalApplication::getLastTick)
+            ).apply(instance, ElementalApplication::new)
     );
 
     private final Holder<Element> element;
@@ -81,12 +81,18 @@ public class ElementalApplication {
         return lastTick;
     }
 
-    public void setCurrentGauge(double gauge) {
+    public ElementalApplication setCurrentGauge(double gauge) {
         this.gauge = gauge;
+        return this;
     }
 
     public double getDecayRate() {
         return decayRate;
+    }
+
+    public ElementalApplication use(double gauge) {
+        this.gauge -= gauge;
+        return this;
     }
 
     public void tick(long nowTick) {
@@ -94,9 +100,11 @@ public class ElementalApplication {
         this.lastTick = nowTick;
     }
 
-    public void reapply(double gauge) {
+    public ElementalApplication reapply(double gauge, long nowTick) {
         this.maxGauge = Math.max(this.maxGauge, gauge);
         this.gauge = gauge * this.element.value().definition().auraTaxRate();
+        this.lastTick = nowTick;
+        return this;
     }
 
     public boolean isEmpty() {

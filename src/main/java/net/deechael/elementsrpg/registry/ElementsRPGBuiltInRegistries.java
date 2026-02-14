@@ -1,12 +1,10 @@
 package net.deechael.elementsrpg.registry;
 
 import com.mojang.serialization.MapCodec;
-import net.deechael.elementsrpg.element.Element;
 import net.deechael.elementsrpg.element.reaction.effect.ElementalReactionValueEffect;
 import net.deechael.elementsrpg.element.reaction.effect.GaugeBasedValue;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import net.neoforged.neoforge.registries.RegistryBuilder;
 
 public final class ElementsRPGBuiltInRegistries {
@@ -24,6 +22,7 @@ public final class ElementsRPGBuiltInRegistries {
                     .sync(true)
                     .create();
 
-    private ElementsRPGBuiltInRegistries() {}
+    private ElementsRPGBuiltInRegistries() {
+    }
 
 }

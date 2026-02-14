@@ -5,8 +5,6 @@ import net.deechael.elementsrpg.element.Elements;
 import net.deechael.elementsrpg.element.reaction.ElementalReaction;
 import net.deechael.elementsrpg.registry.ElementsRPGBuiltInRegistries;
 import net.deechael.elementsrpg.registry.ElementsRPGRegistries;
-import net.deechael.genshinelements.GenshinElements;
-import net.deechael.genshinelements.entity.GIAttributes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.data.DataGenerator;

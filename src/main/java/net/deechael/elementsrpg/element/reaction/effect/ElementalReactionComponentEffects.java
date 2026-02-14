@@ -3,14 +3,10 @@ package net.deechael.elementsrpg.element.reaction.effect;
 import com.mojang.serialization.Codec;
 import net.deechael.elementsrpg.registry.ElementsRPGBuiltInRegistries;
 import net.deechael.elementsrpg.registry.ElementsRPGRegistries;
-import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.enchantment.ConditionalEffect;
-import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
 import java.util.function.Supplier;

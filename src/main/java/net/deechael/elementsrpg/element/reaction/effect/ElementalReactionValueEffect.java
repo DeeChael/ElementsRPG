@@ -39,7 +39,7 @@ public interface ElementalReactionValueEffect {
 
         public static final MapCodec<MultiplyValue> CODEC = RecordCodecBuilder.mapCodec(instance ->
                 instance.group(GaugeBasedValue.CODEC.fieldOf("factor").forGetter(MultiplyValue::factor))
-                                .apply(instance, MultiplyValue::new)
+                        .apply(instance, MultiplyValue::new)
         );
 
         @Override
@@ -89,13 +89,13 @@ public interface ElementalReactionValueEffect {
             double f = this.chance.calculate(gauge);
             int i = 0;
 
-            for (int j = 0; (float)j < value; j++) {
+            for (int j = 0; (float) j < value; j++) {
                 if (random.nextFloat() < f) {
                     i++;
                 }
             }
 
-            return value - (float)i;
+            return value - (float) i;
         }
 
         @Override

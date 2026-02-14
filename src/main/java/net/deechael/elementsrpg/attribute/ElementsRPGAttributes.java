@@ -4,7 +4,6 @@ import net.deechael.elementsrpg.registry.ElementsRPGRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ElementsRPGAttributes {
 

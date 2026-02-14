@@ -7,7 +7,6 @@ import net.deechael.genshinelements.entity.GIAttributes;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.EntityType;
@@ -31,6 +30,7 @@ public class Elements {
                                 entityTypes.getOrThrow(EntityTypeTags.ZOMBIES),
                                 GIAttributes.PYRO_DAMAGE_BONUS,
                                 GIAttributes.PYRO_RESISTANCE,
+                                0,
                                 false,
                                 0.0f,
                                 true,
