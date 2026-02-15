@@ -32,9 +32,6 @@ public abstract class StyleMixin {
 
     @Nullable
     public Color.Gradient elementsrpg$gradient_colorable$getGradient() {
-        if (this.elementsrpg$gradient_colorable$gradient != null) {
-            System.out.println("Getting gradient: " + this.elementsrpg$gradient_colorable$gradient);
-        }
         return elementsrpg$gradient_colorable$gradient;
     }
 

@@ -20,6 +20,8 @@ public class ElementsRPGConfiguration {
 
         }
 
+        private final static Object DAMAGE_NUMBER_DUMMY = DamageNumber.LASTING_DURATION;
+
         public final static ModConfigSpec SPEC = BUILDER.build();
 
     }
