@@ -61,11 +61,11 @@ public class ComponentParticle extends TextureSheetParticle {
                 textX,
                 textY,
                 16777215,
-                false,
+                true,
                 poseStack.last().pose(),
                 bufferSource,
                 Font.DisplayMode.NORMAL,
-                0,
+                16777215,
                 15728880
         );
 
