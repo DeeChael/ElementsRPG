@@ -48,6 +48,10 @@ public record ElementalReaction(
                 (Objects.equals(second, this.definition.primaryElement) && Objects.equals(first, this.definition.secondaryElement) && this.definition.reversible);
     }
 
+    public void attackEffect() {
+
+    }
+
     public record ElementalReactionDefinition(
             Color color,
             Holder<Element> primaryElement,

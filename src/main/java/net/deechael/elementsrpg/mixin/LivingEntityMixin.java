@@ -2,6 +2,7 @@ package net.deechael.elementsrpg.mixin;
 
 import net.deechael.elementsrpg.attachment.AppliedElements;
 import net.deechael.elementsrpg.attachment.ElementsRPGAttachmentTypes;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,6 +28,12 @@ public abstract class LivingEntityMixin extends Entity {
             return;
         AppliedElements elements = optional.get();
         elements.tick(this.level().getGameTime());
+    }
+
+    @Inject(method = "actuallyHurt", at = @At("HEAD"), cancellable = true)
+    public void elementsrpg$actuallyHurt(DamageSource damageSource, float damageAmount, CallbackInfo ci) {
+        // ci.cancel();
+        // TODO：受伤处理，之后还需要再玩家的 attack 函数中进行一部分处理
     }
 
 }

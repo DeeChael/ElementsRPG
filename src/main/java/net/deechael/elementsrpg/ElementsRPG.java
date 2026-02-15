@@ -1,5 +1,6 @@
 package net.deechael.elementsrpg;
 
+import net.deechael.elementsrpg.configuration.ElementsRPGConfiguration;
 import net.deechael.elementsrpg.element.Element;
 import net.deechael.elementsrpg.element.Elements;
 import net.deechael.elementsrpg.element.reaction.ElementalReaction;
@@ -13,6 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.registries.DataPackRegistryEvent;
@@ -28,6 +30,8 @@ public class ElementsRPG {
         bus.addListener(ElementsRPG::onGatherData);
         bus.addListener(ElementsRPG::onNewRegistry);
         bus.addListener(ElementsRPG::onDataPackRegistryNewRegistry);
+
+        container.registerConfig(ModConfig.Type.CLIENT, ElementsRPGConfiguration.Client.SPEC);
 
         ElementsRPGRegistries.register(bus);
         // GIAttributes.register(bus); // for debug

@@ -4,13 +4,11 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.deechael.elementsrpg.utils.Ety;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.util.Mth;
 
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.List;
-import java.util.TreeMap;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public interface Color {
@@ -41,6 +39,15 @@ public interface Color {
     Rgba LIGHT_PURPLE = fromRgb(16733695);
     Rgba YELLOW = fromRgb(16777045);
     Rgba WHITE = fromRgb(16777215);
+
+
+    static Rgba named(final String name) {
+        Rgba rgba = Rgba.NAMED_MAPPINGS.get(name);
+        if (rgba == null) {
+            throw new IllegalArgumentException("Not named color");
+        }
+        return rgba;
+    }
 
     static Rgba fromRgb(int packedRgb) {
         return new Rgba(
@@ -101,6 +108,24 @@ public interface Color {
 
     record Rgba(int r, int g, int b, int a) implements Color {
 
+        private final static Map<String, Rgba> NAMED_MAPPINGS = Map.ofEntries(
+                Ety.of("black", Color.BLACK),
+                Ety.of("dark_blue", Color.DARK_BLUE),
+                Ety.of("dark_green", DARK_GREEN),
+                Ety.of("dark_aqua", DARK_AQUA),
+                Ety.of("dark_red", DARK_RED),
+                Ety.of("dark_purple", DARK_PURPLE),
+                Ety.of("gold", GOLD),
+                Ety.of("gray", GRAY),
+                Ety.of("dark_gray", DARK_GRAY),
+                Ety.of("blue", BLUE),
+                Ety.of("green", GREEN),
+                Ety.of("aqua", AQUA),
+                Ety.of("red", RED),
+                Ety.of("light_purple", LIGHT_PURPLE),
+                Ety.of("yellow", YELLOW)
+        );
+
         public static final Codec<Rgba> OBJECT_CODEC = RecordCodecBuilder.create(instance ->
                 instance.group(
                         Codec.intRange(0, 255).fieldOf("r").forGetter(Rgba::r),
@@ -126,6 +151,18 @@ public interface Color {
                 either -> either.map(rgba -> rgba, hexRgba -> hexRgba),
                 Either::left
         );
+
+        @Override
+        public boolean equals(Object o) {
+            if (!(o instanceof Rgba(int r1, int g1, int b1, int a1)))
+                return false;
+            return r == r1 && g == g1 && b == b1 && a == a1;
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(r, g, b, a);
+        }
 
     }
 
@@ -186,6 +223,17 @@ public interface Color {
                     (int) Mth.lerp(t, c1.b(), c2.b()),
                     (int) Mth.lerp(t, c1.a(), c2.a())
             );
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (!(o instanceof Gradient(List<ColorStop> anotherStops))) return false;
+            return Objects.equals(stops, anotherStops);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hashCode(stops);
         }
 
     }

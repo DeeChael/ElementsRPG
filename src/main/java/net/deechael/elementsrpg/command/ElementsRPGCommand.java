@@ -5,6 +5,8 @@ import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import net.deechael.elementsrpg.chat.Color;
+import net.deechael.elementsrpg.chat.GradientColorable;
 import net.deechael.elementsrpg.element.Element;
 import net.deechael.elementsrpg.registry.ElementsRPGRegistries;
 import net.minecraft.commands.CommandBuildContext;
@@ -16,6 +18,7 @@ import net.minecraft.commands.arguments.ResourceKeyArgument;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.world.entity.Entity;
 
 public class ElementsRPGCommand {
@@ -55,6 +58,30 @@ public class ElementsRPGCommand {
                                                                             return 1;
                                                                         })
                                                         )
+                                        )
+                                        .then(
+                                                Commands.literal("message")
+                                                        .executes(context -> {
+                                                            Component component = Component.literal("message")
+                                                                    .withStyle(
+                                                                            ((GradientColorable) Style.EMPTY).withGradient(
+                                                                                    Color.gradient(
+                                                                                            Color.colorStop(
+                                                                                                    Color.RED,
+                                                                                                    0.0f
+                                                                                            ),
+                                                                                            Color.colorStop(
+                                                                                                    Color.GREEN,
+                                                                                                    1.0f
+                                                                                            )
+                                                                                    )
+                                                                            )
+                                                                    );
+                                                            context.getSource().sendSystemMessage(
+                                                                    component
+                                                            );
+                                                            return 1;
+                                                        })
                                         )
                         )
 

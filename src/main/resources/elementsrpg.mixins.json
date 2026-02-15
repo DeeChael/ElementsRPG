@@ -6,9 +6,14 @@
     "refmap": "elementsrpg.refmap.json",
     "mixins": [
         "LivingEntityMixin",
-        "PlayerMixin"
+        "PlayerMixin",
+        "Style$SerializerMixin",
+        "StyleMixin"
     ],
-    "client": [],
+    "client": [
+        "client.Font$StringRenderOutputMixin",
+        "client.FontMixin"
+    ],
     "injectors": {
         "defaultRequire": 1
     }
